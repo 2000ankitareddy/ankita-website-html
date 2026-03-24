@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ankita-website-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ankita-website
+  template:
+    metadata:
+      labels:
+        app: ankita-website
+    spec:
+      containers:
+      - name: ankita-website-container
+        image: ankitanallamilli/ankitas-img:latest
+        ports:
+        - containerPort: 80
